@@ -30,10 +30,12 @@ You can get an API key from Duke's [Streamer API](https://streamer.oit.duke.edu)
 
 ## Available Methods
 
-| Method                | Description               | Docs                         |
-|-----------------------|---------------------------|------------------------------|
-| `fetchByNetId(netId)` | Look up a person by NetID | [fetchByNetId](fetchByNetId) |
-| `search(query)`       | Search for people by name | [search](search)             |
+| Method                      | Returns    | Description                  | Docs                             |
+|-----------------------------|------------|------------------------------|----------------------------------|
+| `fetchByNetId(netId)`       | `Person[]` | Look up a person by NetID    | [fetchByNetId](fetchByNetId)     |
+| `fetchByDuid(duid)`         | `Person`   | Look up a person by DUID     | [fetchByDuid](fetchByDuid)       |
+| `fetchByLdapkey(ldapkey)`   | `Person`   | Look up a person by LDAP key | [fetchByLdapkey](fetchByLdapkey) |
+| `search(query)`             | `Person[]` | Search for people by name    | [search](search)                 |
 
 ## Error Handling
 
@@ -71,7 +73,7 @@ if (error instanceof DukeApiError && error.statusCode === 401) {
 
 ### Person
 
-All methods return `Person[]`. Some fields are only present in certain responses (e.g. `fetchByNetId` returns all fields, `search` returns a subset).
+Methods return either `Person` or `Person[]` depending on the endpoint. Some fields are only present in certain responses — `fetchByDuid` and `fetchByLdapkey` return the most detail, while `search` returns a subset.
 
 ```ts
 interface Person {
@@ -82,8 +84,11 @@ interface Person {
   netid: string;
   display_name: string;
   nickname?: string;
+  titles?: string[];         // Job titles
   primary_affiliation?: string;
   emails?: string[];
+  phones?: string[];
+  department?: string;
   url: string;             // LDAP resource URL
 }
 ```
